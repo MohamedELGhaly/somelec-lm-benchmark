@@ -201,8 +201,9 @@ if "Answers to the research questions" in tex:
     check("every zero-shot model trailed LightGBM from 30\\,min to 6\\,h",
           all(g("T3", m, "RMSE", h) > g("T3", "lightgbm", "RMSE", h)
               for m in ["chronos_t5_zs", "chronos_bolt_zs", "chronos2_zs", "chronos2_cov_zs"] for h in H[1:]))
-    check("it lowered the skill of every TSFM on the next day",
-          all(T2(f"{k}_ft") < T2(f"{k}_zs") for k in ["chronos_t5", "chronos_bolt", "chronos2"]))
+    check("on the next day it helped no TSFM and lowered the skill of Chronos-T5 and Chronos-Bolt",
+          all(T2(f"{k}_ft") < T2(f"{k}_zs") for k in ["chronos_t5", "chronos_bolt", "chronos2"])
+          and all(T2(f"{k}_zs") - T2(f"{k}_ft") > 0.03 for k in ["chronos_t5", "chronos_bolt"]))
 
 print("\n".join(fails) if fails else "all checks passed")
 print(f"{n} checks, {len(fails)} failed")
