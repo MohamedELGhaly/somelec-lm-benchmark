@@ -1,6 +1,5 @@
-# Language models for solar power and wind speed forecasting
-
-Code for the paper **"Language models for solar power and wind speed forecasting: A zero-shot and fine-tuning benchmark on utility data from Mauritania"** by Mohamed El Ghaly Beheitt (Université de Nouakchott).
+# Zero-shot transfer, text pretraining and distribution shift on solar and wind utility data
+Code for the paper **"Zero-Shot Transfer, Text Pretraining and Distribution Shift: Evaluating Time-Series Foundation Models and Language Models on Unseen Solar and Wind Utility Data"** by Mohamed El Ghaly Beheitt (Université de Nouakchott).
 
 The benchmark tests pretrained language models as forecasters on 10-min photovoltaic power and wind speed records from SOMELEC, the national utility of Mauritania. These records were never published, so they cannot be part of any pretraining corpus.
 
